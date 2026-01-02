@@ -1,0 +1,244 @@
+@font-face {
+  font-family: 'Freesentation5Medium';
+  src: url('Freesentation-5Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Freesentation6SemiBold';
+  src: url('Freesentation-6SemiBold.ttf') format('truetype');
+}
+
+:root {
+  --green: #086424;
+  --light-gray: #f7f7f7;
+  --border-gray: #dcdcdc;
+}
+
+/* 전체 */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--light-gray);
+  font-family: 'Freesentation5Medium', sans-serif;
+  color: #222;
+}
+
+/* 메인 컨테이너 */
+.notice-container {
+  max-width: 900px;
+  margin: 100px auto 80px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* 제목 */
+.notice-title {
+  font-family: 'Freesentation6SemiBold';
+  color: var(--green);
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 35px;
+}
+
+/* 상단 버튼 영역 */
+.notice-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* 버튼 디자인 */
+.write-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--green);
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+  font-family: 'Freesentation5Medium';
+  transition: all 0.2s ease;
+}
+.write-btn.green {
+  background: var(--green);
+  color: white;
+}
+.write-btn:hover {
+  opacity: 0.9;
+}
+
+/* 게시판 목록 */
+.notice-board {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.notice-card {
+  background: #fff;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border-left: 6px solid var(--green);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.notice-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+.notice-card.notice {
+  border-left-color: #d49c00; /* 공지글 강조 */
+  background: #fffbe9;
+}
+.notice-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--green);
+  font-family: 'Freesentation6SemiBold';
+}
+.notice-card .meta {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* 게시글 없음 문구 */
+.no-posts {
+  text-align: center;
+  color: #666;
+  font-size: 1rem;
+  margin-top: 40px;
+}
+
+/* 반응형 */
+@media (max-width: 600px) {
+  .notice-container {
+    margin: 80px 16px;
+    padding: 10px;
+  }
+  .notice-title {
+    font-size: 1.5rem;
+  }
+  .notice-card h3 {
+    font-size: 1rem;
+  }
+  .write-btn {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+  }
+}
+
+.notice-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notice-form input,
+.notice-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Freesentation5Medium';
+}
+
+.notice-form textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.notice-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.comments-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.comments-title {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.comment-form textarea,
+.reply-form textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 8px;
+  margin-top: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  resize: vertical;
+  font-size: 0.9rem;
+}
+
+.comment-form-top input[type="text"],
+.reply-form input[type="text"] {
+  width: 200px;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.comments-list {
+  margin-top: 20px;
+}
+
+.comment {
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #f8f9fa;
+}
+
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 5px;
+  color: #666;
+}
+
+.comment-content {
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  margin-bottom: 6px;
+}
+
+.reply-toggle {
+  font-size: 0.8rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #086424;
+  padding: 0;
+}
+
+.reply-form {
+  margin-top: 6px;
+}
+
+.write-btn.small {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.no-comments {
+  font-size: 0.9rem;
+  color: #888;
+}

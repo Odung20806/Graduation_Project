@@ -1,0 +1,89 @@
+/* ====== 기본 폰트 적용 ====== */
+@font-face {
+  font-family: 'Freesentation5Medium';
+  src: url('Freesentation-5Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Freesentation6SemiBold';
+  src: url('Freesentation-6SemiBold.ttf') format('truetype');
+}
+
+:root {
+  --green: #086424;
+}
+
+/* ====== FOOTER ====== */
+.simple-footer {
+    width: 100%;
+    border-top: 1px solid #dcdcdc;
+    background: #fff;
+    padding: 18px 0;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 0 40px;
+}
+
+/* 좌 / 중 / 우 비율 조정 → 로고 중심 균형 */
+.footer-left,
+.footer-center,
+.footer-right {
+    flex: 1; /* 각각 화면 가로를 균등 분배 */
+}
+
+/* 좌측 텍스트 */
+.footer-left {
+    font-family: 'Freesentation5Medium';
+    font-size: 14px;
+    color: #555;
+    text-align: left;
+}
+
+/* 중앙 로고 */
+.footer-center {
+    display: flex;
+    justify-content: center;
+}
+
+.footer-center .footer-logo {
+    height: 34px;
+    opacity: 0.9;
+}
+
+/* 우측 링크 */
+.footer-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+}
+
+.footer-right a {
+    font-family: 'Freesentation5Medium'; /* 좌측 글씨와 동일 */
+    font-size: 14px;
+    color: #555;
+    text-decoration: none; /* 밑줄 제거 */
+    transition: 0.2s ease;
+}
+
+.footer-right a:hover {
+    color: var(--green);
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+    .footer-inner {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-left, .footer-right {
+        text-align: center;
+        justify-content: center;
+    }
+}

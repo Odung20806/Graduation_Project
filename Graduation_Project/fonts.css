@@ -1,0 +1,39 @@
+@font-face {
+  font-family: 'F7Bold';
+  src: url('fonts/Freesentation-7Bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'F6SemiBold';
+  src: url('fonts/Freesentation-6SemiBold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'F5Medium';
+  src: url('fonts/Freesentation-5Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'F4Regular';
+  src: url('fonts/Freesentation-4Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'n_m';
+  src: url('fonts/nanumson_mugunghwa.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

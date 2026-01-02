@@ -1,0 +1,138 @@
+/* edit_user.css */
+
+/* 색상 변수 */
+:root {
+  --green: #086424;
+  --green-soft: #e9f6ef;
+  --border: #d7e2dc;
+  --bg: #f5f7f6;
+}
+
+/* 전체 배경 / 폰트 */
+body {
+  font-family: 'F6SemiBold', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  margin: 0;
+  color: #333;
+}
+
+/* 페이지 래퍼 */
+.edit-wrap {
+  max-width: 640px;
+  margin: 32px auto 48px;
+  padding: 0 16px;
+}
+
+/* 카드 */
+.edit-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  padding: 22px 24px 26px;
+}
+
+/* 타이틀 */
+.edit-title {
+  font-family: 'F7Bold';
+  font-size: 20px;
+  margin: 0 0 6px 0;
+  color: var(--green);
+  text-align: center;
+}
+
+.edit-subtitle {
+  font-family: 'F4Regular';
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+  margin: 0 0 18px 0;
+}
+
+/* 폼 */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 각 입력 행 */
+.input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-row label {
+  font-family: 'F5Medium';
+  font-size: 13px;
+  color: #444;
+}
+
+/* 읽기전용 필드 (교번/이름) */
+.readonly-field {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed #ccd4cf;
+  background-color: #f7f9f7;
+  font-family: 'F5Medium';
+  font-size: 14px;
+}
+
+/* input / select 공통 */
+.input-row input,
+.input-row select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: 'F4Regular';
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.input-row input:focus,
+.input-row select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(8, 100, 36, 0.12);
+  background-color: #fdfefb;
+}
+
+/* submit 버튼 */
+.submit-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--green);
+  color: #ffffff;
+  font-family: 'F6SemiBold';
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.05s ease;
+}
+
+.submit-btn:hover {
+  background-color: #065318;
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .edit-wrap {
+    margin: 24px auto 36px;
+  }
+
+  .edit-card {
+    padding: 18px 16px 22px;
+  }
+
+  .edit-title {
+    font-size: 18px;
+  }
+}

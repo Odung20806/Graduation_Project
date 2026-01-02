@@ -1,0 +1,548 @@
+@charset "utf-8";
+
+/* =========================================================
+   🔹 기본 스타일
+   (폰트 로딩은 fonts.css에서 처리)
+========================================================= */
+:root {
+  --green: #086424;
+  --border: #333;
+}
+
+body {
+  font-family: 'F4Regular', 'Noto Sans KR', sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.page-wrap {
+  min-height: calc(100vh - 200px);
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* =========================================================
+   🔹 상단 컨트롤 (중대 선택 + PDF 버튼)
+========================================================= */
+.top-controls {
+  width: 95%;
+  max-width: 900px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.select-box {
+  width: 200px;
+  text-align: center;
+}
+
+.select-box select {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 15px;
+  border: 1px solid #777;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'F5Medium', 'Noto Sans KR', sans-serif;
+}
+
+.print-btn {
+  padding: 7px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #fff;
+  font-family: 'F5Medium', 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.print-btn:hover {
+  opacity: 0.9;
+}
+
+/* =========================================================
+   🔹 실제 내용 영역 (#print-area)
+========================================================= */
+#print-area {
+  width: 95%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   🔹 상단 제목 / 날짜 / 서명란
+========================================================= */
+.top-head-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.title-cell {
+  padding: 0 8px 0 0;
+  vertical-align: top;
+}
+
+.sign-cell {
+  width: 230px;
+  padding-left: 8px;
+  vertical-align: top;
+}
+
+.title-text {
+  text-align: center;
+  font-family: 'F7Bold', 'F6SemiBold', system-ui;
+  font-size: 28px;
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+}
+
+.title-underline {
+  border-bottom: 3px solid #086424;
+  margin: 0 40px 8px;
+}
+
+.date-line {
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 서명란 */
+.sign-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.sign-table th,
+.sign-table td {
+  border: 1px solid #000;
+  padding: 4px 6px;
+  text-align: center;
+  height: 26px;
+}
+
+/* =========================================================
+   🔹 날짜/시간/날씨 인라인 입력
+========================================================= */
+.inline-input {
+  border: none;
+  border-bottom: 1px solid #000;
+  outline: none;
+  font: inherit;
+  text-align: center;
+  padding: 0 2px;
+  margin: 0 1px;
+}
+
+.inline-input.small {   /* yy, mm, dd */
+  width: 18px;
+}
+
+.inline-input.tiny {    /* 요일 1글자 */
+  width: 14px;
+}
+
+.inline-input.medium {  /* 시간 */
+  width: 40px;
+}
+
+.inline-input.large {   /* 날씨 */
+  width: 120px;
+}
+
+/* =========================================================
+   🔹 인원현황 제목 줄
+========================================================= */
+.section-title-row {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.checkbox-box {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #000;
+  margin-right: 4px;
+}
+
+.section-title {
+  font-family: 'F6SemiBold', system-ui;
+  font-size: 16px;
+  margin-right: 12px;
+}
+
+.female-hint {
+  font-size: 11px;
+  margin-left: auto;
+}
+
+/* =========================================================
+   🔹 인원현황 표
+========================================================= */
+.table-status {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  table-layout: fixed;
+}
+
+.table-status th,
+.table-status td {
+  border: 1px solid var(--border);
+  padding: 3px 2px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.col-label {
+  width: 70px;
+}
+
+.group-header {
+  font-size: 13px;
+  height: 24px;
+  background: #f5f5f5;
+}
+
+.group-header.blue {
+  background: #e3ebff;
+  font-weight: bold;
+}
+
+.sub-header {
+  height: 22px;
+  background: #f7f7f7;
+}
+
+.sub-header.blue {
+  background: #d8e4ff;
+}
+
+.sub-header.small {
+  width: 32px;
+}
+
+.row-label {
+  text-align: center;
+  font-weight: 600;
+  background: #f9f9f9;
+}
+
+.cell {
+  background: #ffffff;
+}
+
+.cell.blue {
+  background: #e3ebff;
+}
+
+.cell.small {
+  font-size: 11px;
+}
+
+/* =========================================================
+   🔹 인수인계 / 파견·휴학 상세 기재 박스 (handover)
+========================================================= */
+
+.handover-container {
+  margin-top: 18px;
+}
+
+.handover-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.handover-table td {
+  border: 1px solid #000;
+  padding: 0;
+  vertical-align: top;
+}
+
+/* 관리자 수정용 textarea */
+.handover-textarea {
+  width: 100%;
+  min-height: 220px;
+  border: none;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  resize: none;          /* 사용자가 드래그로 크기 조절 불가 */
+  overflow-y: hidden;    /* 세로 스크롤 숨기기 */
+  font-family: 'F4Regular', 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* 저장 버튼 영역 */
+.handover-buttons {
+  padding: 6px 10px 10px;
+  text-align: right;
+}
+
+.btn-save-handover {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-save-handover:hover {
+  opacity: 0.9;
+}
+
+/* 일반 사용자용 읽기 전용 박스 */
+.handover-view {
+  min-height: 220px;
+  padding: 10px 12px;
+  font-family: 'F4Regular', 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 저장 메시지 */
+.handover-message {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--green);
+}
+
+/* =========================================================
+   🔹 반응형
+========================================================= */
+@media (max-width: 600px) {
+  .top-controls {
+    gap: 8px;
+  }
+
+  .select-box {
+    width: 150px;
+  }
+
+  .table-status {
+    font-size: 11px;
+  }
+
+  .title-text {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+}
+
+/* =========================================================
+   🔹 인쇄 설정 (@media print)
+========================================================= */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .header,
+  .footer,
+  .top-controls,
+  .handover-buttons,
+  .handover-message {
+    display: none !important;
+  }
+
+  /* 인쇄 시 textarea를 일반 텍스트처럼 보이게 */
+  .handover-textarea {
+    border: none;
+    resize: none;
+  }
+
+  @page {
+    margin: 10mm;
+  }
+}
+
+
+/* =========================================================
+   🔶 출타 현황 섹션
+========================================================= */
+
+/* 제목 줄 */
+.leave-section-title-row {
+  width: 95%;
+  max-width: 900px;
+  margin: 24px auto 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'F6SemiBold', 'F4Regular', 'Noto Sans KR', sans-serif;
+  font-size: 18px;
+  color: #0040c0;
+}
+
+/* 제목 텍스트 (밑줄) */
+.leave-section-title {
+  text-decoration: underline;
+}
+
+/* 표 전체 */
+.leave-table {
+  width: 95%;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: 'F4Regular', 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+}
+
+/* 셀 공통 스타일 */
+.leave-table th,
+.leave-table td {
+  border: 1px solid #333;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+/* 첫 번째 열: 구분 */
+.leave-col-index {
+  width: 7%;
+}
+
+/* 상단 큰 헤더(출타 실시 / 출타 예정) */
+.leave-group-header {
+  font-family: 'F5Medium', 'Noto Sans KR', sans-serif;
+}
+
+/* 하위 헤더(학년/교번/성명/사유) */
+.leave-sub-col {
+  width: 11%;
+}
+
+/* 데이터 셀 */
+.leave-cell {
+  height: 22px;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 사유는 약간 왼쪽 정렬로 보고 싶다면 (원하면 주석 해제)
+.leave-cell:nth-child(5),
+.leave-cell:nth-child(9) {
+  text-align: left;
+  padding-left: 8px;
+}
+*/
+
+/* 인쇄 시에도 간격 유지 */
+@media print {
+  .leave-section-title-row {
+    margin-top: 16px;
+    margin-bottom: 4px;
+  }
+}
+
+/* =========================================================
+   🔵 당직근무자 섹션 (새 구조용)
+========================================================= */
+
+.duty-section-title-row {
+  width: 95%;
+  max-width: 900px;
+  margin: 24px auto 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'F6SemiBold', 'F4Regular', 'Noto Sans KR', sans-serif;
+  font-size: 18px;
+  color: #0040c0;
+}
+
+.duty-section-title {
+  text-decoration: underline;
+}
+
+/* 표 전체 */
+.duty-table {
+  width: 95%;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: 'F4Regular', 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+}
+
+.duty-table th,
+.duty-table td {
+  border: 1px solid #333;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+/* 열 폭 */
+.duty-col-date    { width: 20%; }
+.duty-col-officer { width: 40%; }
+.duty-col-nco     { width: 40%; }
+
+/* 하위 헤더(직책/성명) */
+.duty-sub-col {
+  font-size: 12px;
+}
+
+/* 날짜 셀 */
+.duty-cell-date {
+  vertical-align: middle;
+  font-family: 'F5Medium', 'Noto Sans KR', sans-serif;
+}
+
+/* 직책 / 성명 셀 */
+.duty-cell-role,
+.duty-cell-name {
+  vertical-align: middle;
+}
+
+/* 직책 입력 라인 (contenteditable) */
+.duty-role {
+  display: inline-block;
+  min-width: 70px;
+  padding: 0 2px 2px;
+  border-bottom: 1px solid #000;
+  outline: none;
+  white-space: nowrap;
+}
+
+/* 이름은 오른쪽 정렬 느낌 */
+.duty-cell-name {
+  text-align: right;
+  padding-right: 8px;
+}
+
+/* 인쇄 시 여백 살짝 조정 */
+@media print {
+  .duty-section-title-row {
+    margin-top: 16px;
+    margin-bottom: 4px;
+  }
+}

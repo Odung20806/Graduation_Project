@@ -1,0 +1,232 @@
+/* add_user.css */
+
+/* 색상 변수 */
+:root {
+  --green: #086424;
+  --green-soft: #e9f6ef;
+  --border: #d7e2dc;
+  --bg: #f5f7f6;
+  --danger: #c62828;
+}
+
+/* 전체 배경 / 기본 폰트 */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: 'F4Regular', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+/* 메인 래퍼 */
+.add-wrap {
+  max-width: 960px;
+  margin: 32px auto 48px;
+  padding: 0 16px;
+}
+
+/* 카드 */
+.add-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  padding: 22px 24px 26px;
+}
+
+/* 제목/설명 */
+.add-title {
+  font-family: 'F6SemiBold';
+  font-size: 22px;
+  color: var(--green);
+  text-align: center;
+  margin: 0 0 6px 0;
+}
+
+.add-subtitle {
+  font-family: 'F4Regular';
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+  margin: 0 0 20px 0;
+}
+
+/* 폼 전체 */
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 여러 명 입력 컨테이너 */
+#form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* 개별 생도 입력 박스 */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #ffffff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid #e0e7e2;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.form-row:hover {
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  border-color: #d0ddd4;
+}
+
+/* 각 필드(label + input/select) */
+.form-row label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  min-width: 160px;
+  font-size: 13px;
+  color: #333;
+  gap: 4px;
+}
+
+.form-row label span {
+  font-family: 'F5Medium';
+  font-size: 12px;
+  color: #555;
+}
+
+/* 입력창 및 셀렉트 */
+.form-row input,
+.form-row select {
+  font-family: 'F4Regular';
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  width: 100%;
+  font-size: 14px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(8, 100, 36, 0.12);
+  outline: none;
+  background-color: #fdfefb;
+}
+
+/* 숫자 input 스피너 제거 */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* 삭제 버튼 (각 row 내부) */
+.delete-btn {
+  align-self: flex-end;
+  background-color: #ffffff;
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+  font-family: 'F5Medium';
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.05s ease;
+}
+
+.delete-btn:hover {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.delete-btn:active {
+  transform: translateY(1px);
+}
+
+/* 버튼 그룹 (맨 아래) */
+.button-group {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 공통 버튼 스타일 */
+.button-group button {
+  font-family: 'F5Medium';
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-size: 14px;
+  border: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.05s ease;
+}
+
+/* + 생도 추가 버튼 */
+.add-row-btn {
+  background-color: #e5f2ea;
+  color: var(--green);
+}
+
+.add-row-btn:hover {
+  background-color: #d5ebdf;
+}
+
+.add-row-btn:active {
+  transform: translateY(1px);
+}
+
+/* 제출 버튼 */
+.submit-btn {
+  background-color: var(--green);
+  color: #ffffff;
+  min-width: 120px;
+}
+
+.submit-btn:hover {
+  background-color: #065318;
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .add-wrap {
+    margin: 24px auto 36px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-row label {
+    flex: 1 1 100%;
+    min-width: auto;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .button-group button {
+    width: 100%;
+  }
+}

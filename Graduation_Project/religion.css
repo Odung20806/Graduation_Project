@@ -1,0 +1,310 @@
+@charset "utf-8";
+
+/* ======================================
+   🔹 공통 변수 & 폰트
+====================================== */
+:root {
+  --green: #086424;
+  --green-soft: #e9f6ef;
+  --border-soft: #dde3ea;
+  --text-main: #222;
+  --text-sub: #666;
+  --card-bg: #ffffff;
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* (필요 시, fonts.css에서 이미 불러오면 아래는 생략해도 됨) */
+@font-face {
+  font-family: 'Freesentation6SemiBold';
+  src: url('Freesentation-6SemiBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Freesentation5Medium';
+  src: url('Freesentation-5Medium.ttf') format('truetype');
+}
+
+/* ======================================
+   🔹 페이지 기본
+====================================== */
+body {
+  font-family: 'F4Regular', 'Freesentation5Medium', system-ui, -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f7fa;
+  color: var(--text-main);
+}
+
+header,
+.header-container {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.page-wrap {
+  min-height: calc(100vh - 200px);
+  padding: 40px 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 상단 총원 텍스트 */
+h2 {
+  font-family: 'F6SemiBold', 'Freesentation6SemiBold', sans-serif;
+  text-align: center;
+  margin: 12px 0 4px;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+/* h2 아래 살짝 설명이 들어갈 수 있도록 여유 */
+h2::after {
+  content: " | 종교 분포 현황";
+  font-family: 'F5Medium', 'Freesentation5Medium', sans-serif;
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-left: 8px;
+}
+
+/* ======================================
+   🔹 메인 레이아웃 (그래프 + 표)
+====================================== */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* 공통 카드 스타일 */
+.chart-container,
+.table-container {
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(8, 100, 36, 0.06);
+}
+
+/* ======================================
+   🔹 좌측: 차트 카드
+====================================== */
+.chart-container {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-container::before {
+  content: "종교별 참여 인원 그래프";
+  font-family: 'F6SemiBold', 'Freesentation6SemiBold', sans-serif;
+  font-size: 15px;
+  color: var(--text-sub);
+  margin-bottom: 10px;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 320px !important;
+}
+
+/* ======================================
+   🔹 우측: 표 카드
+====================================== */
+.table-container {
+  padding: 18px 18px 16px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+/* 스크롤바 살짝 커스터마이징 (웹킷 기준) */
+.table-container::-webkit-scrollbar {
+  width: 8px;
+}
+.table-container::-webkit-scrollbar-track {
+  background: #f0f3f7;
+  border-radius: 4px;
+}
+.table-container::-webkit-scrollbar-thumb {
+  background: #c1cad7;
+  border-radius: 4px;
+}
+
+/* 종교 구역 간 간격 */
+.table-section {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #e1e5ec;
+}
+.table-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* 종교 제목 pill 스타일 */
+.religion-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  font-family: 'F6SemiBold', 'Freesentation6SemiBold', sans-serif;
+  font-size: 14px;
+  color: var(--green);
+}
+
+.religion-title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* ======================================
+   🔹 테이블 스타일
+====================================== */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  table-layout: fixed;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+th,
+td {
+  padding: 7px 6px;
+  text-align: center;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* 헤더 셀 */
+th {
+  font-family: 'F6SemiBold', 'Freesentation6SemiBold', sans-serif;
+  background: linear-gradient(135deg, #0b7a2c, #06501c);
+  color: #ffffff;
+  border-bottom: none;
+}
+
+/* 바디 셀 */
+td {
+  font-family: 'F5Medium', 'Freesentation5Medium', sans-serif;
+  color: var(--text-main);
+}
+
+/* 줄무늬 효과 */
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* 행 호버 */
+tbody tr:hover {
+  background-color: #e9f6ef;
+}
+
+/* 첫 번째/마지막 셀 모서리 조금 부드럽게 */
+tbody tr:first-child td:first-child {
+  border-top-left-radius: 6px;
+}
+tbody tr:first-child td:last-child {
+  border-top-right-radius: 6px;
+}
+tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 6px;
+}
+tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 6px;
+}
+
+/* 교번/학년 등 폭 살짝 조절 (필요하면 숫자 조정 가능) */
+td:nth-child(1) {
+  width: 30%;
+}
+td:nth-child(2) {
+  width: 40%;
+}
+td:nth-child(3) {
+  width: 30%;
+}
+
+/* ======================================
+   🔹 반응형 (태블릿 & 모바일)
+====================================== */
+@media screen and (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+    gap: 20px;
+  }
+
+  .chart-container canvas {
+    height: 280px !important;
+  }
+
+  .table-container {
+    max-height: 380px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .page-wrap {
+    padding-top: 28px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  h2::after {
+    display: block;
+    margin-left: 0;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .container {
+    padding: 16px 14px 0;
+  }
+
+  .chart-container {
+    padding: 12px 12px 14px;
+  }
+
+  .chart-container canvas {
+    height: 230px !important;
+  }
+
+  .table-container {
+    padding: 12px 10px 10px;
+    width: 100%;
+    max-height: none; /* 모바일에서는 스크롤 높이 제한 풀기 */
+  }
+
+  th,
+  td {
+    font-size: 12px;
+    padding: 5px 4px;
+  }
+
+  .religion-title {
+    font-size: 12px;
+    padding: 4px 10px 4px 8px;
+    margin-bottom: 6px;
+  }
+}

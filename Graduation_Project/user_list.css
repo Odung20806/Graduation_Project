@@ -1,0 +1,301 @@
+/* user_list.css */
+/* 폰트는 fonts.css에서 이미 로드되어 있다고 가정 */
+
+/* ===========================
+   공통 색상 변수
+=========================== */
+:root {
+  --green: #086424;
+  --green-soft: #e9f6ef;
+  --border: #d7e2dc;
+  --danger: #c12a2a;
+  --bg: #f5f7f6;
+}
+
+/* ===========================
+   전체 배경/기본 폰트
+=========================== */
+body {
+  font-family: 'F6SemiBold', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  margin: 0;
+  color: #333;
+}
+
+/* ===========================
+   페이지 래퍼 & 카드
+=========================== */
+.user-list-wrap {
+  max-width: 960px;           /* ✅ 폭 줄이기 (기존 1200 근처 → 960) */
+  margin: 32px auto 48px;     /* 위아래 여백 조금 더 */
+  padding: 0 16px;
+}
+
+.user-list-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  padding: 20px 24px 24px;
+}
+
+/* ===========================
+   상단 타이틀 & 액션 영역
+=========================== */
+.user-list-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.user-list-title {
+  font-family: 'F7Bold';
+  font-size: 22px;
+  margin: 0 0 4px 0;
+  color: var(--green);
+}
+
+.user-list-subtitle {
+  font-family: 'F4Regular';
+  font-size: 12px;
+  color: #777;
+  margin: 0;
+}
+
+.user-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.count-display {
+  font-size: 14px;
+  font-family: 'F5Medium';
+  color: var(--green);
+}
+
+.add-user-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--green);
+  color: #ffffff;
+  font-family: 'F6SemiBold';
+  font-size: 13px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.05s ease;
+}
+
+.add-user-link:hover {
+  background-color: #065318;
+}
+
+.add-user-link:active {
+  transform: translateY(1px);
+}
+
+/* ===========================
+   필터 바
+=========================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filter-bar select {
+  min-width: 90px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+  font-family: 'F4Regular';
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.filter-bar select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(8, 100, 36, 0.12);
+  background-color: #fdfefb;
+}
+
+/* ===========================
+   테이블
+=========================== */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #e0e7e2;
+}
+
+/* 실제 테이블 */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.user-table th,
+.user-table td {
+  padding: 10px 8px;
+  border: 1px solid #cfd9d2;
+  font-size: 14px;
+  text-align: center;
+}
+
+.user-table th {
+  background-color: var(--green);
+  color: #ffffff;
+  font-family: 'F7Bold';
+  font-size: 14px;
+}
+
+.user-table td {
+  font-family: 'F5Medium';
+  color: #222;
+}
+
+.user-table tr:nth-child(even) {
+  background-color: #f3f7f4;
+}
+
+.user-table tr:hover {
+  background-color: #e4f1e7;
+  transition: background-color 0.15s ease;
+}
+
+/* ===========================
+   수정/삭제 링크 버튼
+=========================== */
+.edit-link,
+.delete-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-family: 'F6SemiBold';
+  text-decoration: none;
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.05s ease;
+}
+
+.edit-link {
+  background-color: var(--green);
+}
+
+.edit-link:hover {
+  background-color: #065318;
+}
+
+.delete-link {
+  background-color: var(--danger);
+}
+
+.delete-link:hover {
+  background-color: #9d1e1e;
+}
+
+.edit-link:active,
+.delete-link:active {
+  transform: translateY(1px);
+}
+
+/* ===========================
+   페이지네이션
+=========================== */
+.pagination {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.page-link,
+.page-nav {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'F5Medium';
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.page-nav {
+  background-color: #e1efe5;
+  color: var(--green);
+}
+
+.page-nav:hover {
+  background-color: #cbe1d5;
+}
+
+.page-link {
+  background-color: #f1f4f2;
+  color: #555;
+}
+
+.page-link.current {
+  background-color: var(--green);
+  color: #ffffff;
+  font-family: 'F6SemiBold';
+}
+
+.page-link:hover:not(.current) {
+  background-color: #dde7df;
+}
+
+/* ===========================
+   반응형
+=========================== */
+@media (max-width: 768px) {
+  .user-list-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .user-list-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .user-list-wrap {
+    margin: 24px auto 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .user-table th,
+  .user-table td {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  .filter-bar {
+    gap: 8px;
+  }
+
+  .filter-bar select {
+    flex: 1 1 45%;
+  }
+}

@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+@font-face {
+  font-family: 'Freesentation7Bold';  /* 폰트 이름 지정 */
+  src: url('Freesentation-7Bold.ttf') format('truetype'); /* 파일 경로와 형식 */
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Freesentation6SemiBold';  /* 폰트 이름 지정 */
+  src: url('Freesentation-6SemiBold.ttf') format('truetype'); /* 파일 경로와 형식 */
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Freesentation5Medium';  /* 폰트 이름 지정 */
+  src: url('Freesentation-5Medium.ttf') format('truetype'); /* 파일 경로와 형식 */
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Freesentation4Regular';  /* 폰트 이름 지정 */
+  src: url('Freesentation-4Regular.ttf') format('truetype'); /* 파일 경로와 형식 */
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  font-family: 'Freesentation6SemiBold', 'Noto Sans KR', sans-serif;
+  background-color: #f4f7f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.header {
+  width: 100%;
+  background-color: #086424;
+  padding: 20px 0;
+  text-align: center;
+  color: white;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+main {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.form-signin {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+label {
+  display: block;
+  color: #086424;
+  font-weight: 700;
+  margin-bottom: 6px;
+  margin-top: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+button {
+  font-family: 'Freesentation6SemiBold', sans-serif;
+  width: 100%;
+  margin-top: 25px;
+  padding: 12px;
+  background-color: #086424;
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0a752a;
+}
+
+/* login.css에 추가 */
+form.form-signin p.error {
+    display: block;
+    color: #ff4d4f;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    text-align: center;
+}

@@ -1,0 +1,169 @@
+/* leave_settings.css */
+
+/* 색상 변수 */
+:root {
+  --green: #086424;
+  --green-soft: #e9f6ef;
+  --border: #d7e2dc;
+  --bg: #f5f7f6;
+}
+
+/* 기본 배경 & 폰트 */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: 'F4Regular', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #222;
+}
+
+/* 페이지 래퍼 */
+.leave-wrap {
+  max-width: 520px;
+  margin: 32px auto 48px;
+  padding: 0 16px;
+}
+
+/* 카드 */
+.leave-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  padding: 22px 24px 26px;
+}
+
+/* 제목/서브텍스트 */
+.leave-title {
+  font-family: 'F6SemiBold';
+  font-size: 22px;
+  margin: 0 0 6px 0;
+  text-align: center;
+  color: var(--green);
+}
+
+.leave-subtitle {
+  font-family: 'F4Regular';
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+  margin: 0 0 20px 0;
+}
+
+/* 폼 */
+.leave-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 사용자 기본정보 블록 (테이블 느낌) */
+.info-table {
+  border-radius: 10px;
+  border: 1px solid #e0e7e2;
+  background-color: #fafdfb;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 2px;
+  font-size: 14px;
+}
+
+.info-row + .info-row {
+  border-top: 1px dashed #dde5e0;
+}
+
+.info-label {
+  font-family: 'F5Medium';
+  color: #555;
+}
+
+.info-value {
+  font-family: 'F5Medium';
+  color: #222;
+}
+
+/* 필드 라인 */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-family: 'F5Medium';
+  font-size: 13px;
+  color: #444;
+}
+
+/* 셀렉트 박스 */
+.field select {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: 'F4Regular';
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.field select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(8, 100, 36, 0.12);
+  background-color: #fdfefb;
+}
+
+/* 저장 버튼 */
+.submit-btn {
+  margin-top: 4px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--green);
+  color: #ffffff;
+  font-family: 'F6SemiBold';
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.05s ease;
+}
+
+.submit-btn:hover {
+  background-color: #065318;
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+/* 에러 문구 */
+.error-text {
+  font-family: 'F4Regular';
+  font-size: 14px;
+  text-align: center;
+  color: #b42318;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .leave-wrap {
+    margin: 24px auto 36px;
+  }
+
+  .leave-card {
+    padding: 18px 18px 22px;
+  }
+
+  .leave-title {
+    font-size: 20px;
+  }
+}

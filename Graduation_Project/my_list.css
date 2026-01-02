@@ -1,0 +1,235 @@
+/* my_list.css */
+/* 폰트는 fonts.css / header.php 등에서 이미 로드된 상태라고 가정 */
+
+:root {
+  --green: #086424;
+  --green-soft: #e9f6ef;
+  --border: #d7e2dc;
+  --danger: #c12a2a;
+  --bg: #f5f7f6;
+}
+
+/* 전체 레이아웃 기본 */
+body {
+  font-family: 'F6SemiBold', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  margin: 0;
+}
+
+/* 메인 래퍼: 내 정보 + 비밀번호 변경 */
+.my-page-wrap {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .my-page-wrap {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+/* 카드 공통 스타일 */
+.table-card,
+.password-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  padding: 20px 24px;
+}
+
+/* 좌측: 내 정보 테이블 */
+.table-card {
+  flex: 2;
+  overflow-x: auto;
+}
+
+/* 우측: 비밀번호 변경 카드 */
+.password-card {
+  flex: 1;
+}
+
+/* 섹션 타이틀 */
+.section-title {
+  font-family: 'F7Bold';
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.section-caption {
+  font-family: 'F4Regular';
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+/* 테이블 컨테이너 */
+.table-container {
+  overflow-x: auto;
+}
+
+/* 내 정보 테이블 */
+.my-info-table {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.my-info-table th,
+.my-info-table td {
+  border: 1px solid #cfd9d2;
+  padding: 8px 10px;
+  text-align: center;
+  font-family: 'F5Medium';
+  font-size: 14px;
+}
+
+.my-info-table th {
+  background-color: var(--green);
+  color: #ffffff;
+}
+
+.my-info-table tr:nth-child(even) {
+  background-color: #f3f7f4;
+}
+
+/* 인라인 수정 가능 셀 */
+.my-info-table td.editable {
+  cursor: pointer;
+  background-color: #fafdfb;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.my-info-table td.editable:hover {
+  background-color: var(--green-soft);
+  box-shadow: inset 0 0 0 1px rgba(8, 100, 36, 0.15);
+}
+
+/* 인라인 input / select 스타일 */
+.my-info-table td input,
+.my-info-table td select {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  padding: 4px 6px;
+  font-family: 'F4Regular';
+  font-size: 13px;
+  outline: none;
+}
+
+.my-info-table td input:focus,
+.my-info-table td select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(8, 100, 36, 0.12);
+}
+
+/* ===========================
+   비밀번호 변경 카드
+=========================== */
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.password-title {
+  font-family: 'F7Bold';
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.password-subtitle {
+  font-family: 'F4Regular';
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+/* 메시지 박스 */
+.pw-msg {
+  font-size: 13px;
+  font-family: 'F4Regular';
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.pw-msg.success {
+  background-color: #e6f6ec;
+  color: #0b7a34;
+  border: 1px solid #b7e1c5;
+}
+
+.pw-msg.error {
+  background-color: #fde8e8;
+  color: #b42318;
+  border: 1px solid #f2b8b5;
+}
+
+/* 필드 라인 */
+.password-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.password-form label {
+  font-family: 'F5Medium';
+  font-size: 13px;
+  color: #555;
+}
+
+.password-form input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: 'F4Regular';
+  font-size: 14px;
+  outline: none;
+  transition: border 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.password-form input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(8, 100, 36, 0.12);
+  background-color: #fdfefb;
+}
+
+/* 제출 버튼 */
+.password-submit {
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--green);
+  color: #ffffff;
+  font-family: 'F6SemiBold';
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s ease, transform 0.05s ease;
+}
+
+.password-submit:hover {
+  background-color: #065318;
+}
+
+.password-submit:active {
+  transform: translateY(1px);
+}
+
+/* 모바일에서 테이블 최소 가로폭 */
+@media (max-width: 600px) {
+  .my-info-table {
+    min-width: 600px;
+  }
+}

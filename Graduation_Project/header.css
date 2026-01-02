@@ -1,0 +1,230 @@
+/* ================================
+   🔹 헤더 공통 설정
+   (폰트는 fonts.css에서 전역 정의)
+===================================*/
+
+:root {
+  --green: #086424;
+}
+
+/* 헤더 전체 */
+.header {
+  background: #fff;
+  border-bottom: 1px solid #dcdcdc;
+  width: 100%;
+  position: relative;
+}
+
+/* 모바일(기본) 구조: 위=로고+로그인, 아래=메뉴 */
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 24px;
+}
+
+/* ✅ 상단: 로고 + 로그인 영역 */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* 로고 */
+.logo img {
+  height: 44px;
+}
+
+/* 메뉴 */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-family: 'F5Medium', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  width: 100%;
+  margin-top: 8px;
+  border-top: 1px solid #dcdcdc;
+  padding-top: 6px;
+}
+
+/* 드롭다운 */
+.dropdown {
+  position: relative;
+}
+
+.nav-menu > .dropdown > a,
+.nav-menu > a {
+  text-decoration: none;
+  color: var(--green);
+  font-size: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-menu a:hover {
+  color: #044f1a;
+}
+
+/* 드롭다운 내부 */
+.dropdown .dropdown-content {
+  display: none;
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  padding: 6px 0;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.12);
+  z-index: 9999;
+  min-width: 150px;
+  text-align: center;
+}
+
+.dropdown .dropdown-content.show {
+  display: block;
+}
+
+.dropdown .dropdown-content a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--green);
+}
+
+.dropdown .dropdown-content a:hover {
+  background: #e9f6ef;
+}
+
+/* 로그인 영역 */
+.login-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.user-info {
+  font-size: 15px;
+  font-family: 'F5Medium', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--green);
+}
+
+/* 버튼 */
+.login-btn,
+.logout-btn {
+  border: 2px solid var(--green);
+  background: white;
+  color: var(--green);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: 'F6SemiBold', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+
+.login-btn:hover,
+.logout-btn:hover {
+  background: #e9f6ef;
+}
+
+/* ======================================================
+   ✅ PC 레이아웃: 로고 - 메뉴 - 로그인
+====================================================== */
+@media (min-width: 769px) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    padding: 12px 24px;
+  }
+
+  /* PC에서는 상단 묶음(header-top) 해제 */
+  .header-top {
+    display: contents; /* 내부 요소만 레이아웃에 남기기 (로고, 로그인) */
+  }
+
+  /* 로고 왼쪽 */
+  .logo {
+    order: 1;
+    margin-right: 20px;
+  }
+
+  /* 메뉴 중앙 */
+  .nav-menu {
+    order: 2;
+    flex: 1;
+    border: none;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* 로그인 영역 오른쪽 */
+  .login-area {
+    order: 3;
+    margin-left: 20px;
+  }
+}
+
+/* ======================================================
+   ✅ 접근 제한 모달 (header에서 공통 사용)
+====================================================== */
+
+.restricted-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.restricted-modal-content {
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  max-width: 360px;
+  margin: 15% auto;
+  padding: 24px;
+  text-align: center;
+  font-family: 'F5Medium', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+.restricted-modal-content p {
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: #333;
+}
+
+.restricted-modal-content button {
+  background-color: var(--green, #086424);
+  border: none;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.restricted-modal-content button:hover {
+  background-color: #0a7a34;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
